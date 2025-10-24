@@ -29,6 +29,9 @@ Key Biomechanical Concepts:
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+import matplotlib
+matplotlib.use('TkAgg')
+plt.ion()
 from mpl_toolkits.mplot3d import Axes3D
 from matplotlib.animation import FuncAnimation
 from scipy.spatial.transform import Rotation
