@@ -32,7 +32,6 @@ import matplotlib.pyplot as plt
 import matplotlib
 matplotlib.use('TkAgg')
 plt.ion()
-from mpl_toolkits.mplot3d import Axes3D
 from matplotlib.animation import FuncAnimation
 from scipy.spatial.transform import Rotation
 from pathlib import Path
@@ -288,7 +287,7 @@ class IMUVisualizer:
         
         # Adjust layout
         plt.tight_layout()
-        
+
     def update(self, frame):
         """
         Update function for animation.
@@ -360,16 +359,16 @@ class IMUVisualizer:
             self.setup_plot()
             
             # Create animation
-            anim = FuncAnimation(
+            self.anim = FuncAnimation(
                 self.fig,
                 self.update,
                 frames=len(self.times[0]),
                 interval=1000/self.plot_freq,  # Convert to milliseconds
-                blit=True,
+                blit=False,
                 cache_frame_data=False
             )
             
-            plt.show()
+            plt.show(block=True)
             
         except Exception as e:
             print(f"Error running visualization: {e}")
