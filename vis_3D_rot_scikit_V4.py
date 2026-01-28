@@ -34,6 +34,9 @@ matplotlib.use('TkAgg')
 plt.ion()
 from matplotlib.animation import FuncAnimation
 from scipy.spatial.transform import Rotation
+from biomechzoo.biomechzoo import BiomechZoo
+from biomechzoo.utils.engine import engine
+import os
 from pathlib import Path
 
 class IMUVisualizer:
@@ -89,7 +92,7 @@ class IMUVisualizer:
             
             for csv_file in self.csv_files:
                 # Read the CSV file, skipping metadata but keeping header
-                df = pd.read_csv(csv_file, skiprows=7)
+                df = pd.read_csv(csv_file, skiprows=0)
                 
                 # Extract quaternions in [w, x, y, z] order
                 quats = df[['Quat_W', 'Quat_X', 'Quat_Y', 'Quat_Z']].values
@@ -392,16 +395,19 @@ def main():
     - Lower limb kinematics (thigh movement)
     """
     # Create visualizer with 30 Hz display rate
-    csv_files = [
-        'data/LF_20250211_121711.csv',
-        'data/LH_20250211_121711.csv',
-        'data/LSh_20250211_121711.csv',
-        'data/LT_20250211_121711.csv'
-    ]
+
+    csv_files = list(
+        engine(
+            root_folder=os.path.join(os.getcwd(), 'data', 'raw_data', '043PL'),
+            extension='.csv'
+        )
+    )
+
+
     viz = IMUVisualizer(csv_files, plot_freq=30)
     
     # Run visualization
     viz.run()
 
 if __name__ == '__main__':
-    main() 
+     main()
